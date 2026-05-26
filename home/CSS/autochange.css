@@ -1,0 +1,94 @@
+/* 横屏模式适配 */
+@media (orientation: landscape) and (max-height: 600px) {
+	.game-container {
+		max-width: 95%;
+		padding: 10px;
+		flex-direction: row;
+		align-items: flex-start;
+	}
+	
+	.game-area {
+		flex-direction: row;
+		gap: 15px;
+	}
+	
+	.left-panel {
+		flex: 1;
+		min-width: 200px;
+	}
+	
+	.game-board {
+		flex: 1;
+	}
+	
+	.canvas-container {
+		max-width: 300px;
+	}
+	
+	.mobile-controls {
+		display: none;
+	}
+	
+	h1 {
+		font-size: 1.6rem;
+	}
+	
+	.stat-value {
+		font-size: 1.1rem;
+	}
+	
+	.stat-label {
+		font-size: 0.65rem;
+	}
+}
+
+/* 大屏手机适配 */
+@media (min-width: 600px) and (max-width: 768px) {
+	.game-container {
+		max-width: 550px;
+	}
+	
+	.canvas-container {
+		max-width: 450px;
+	}
+	
+	h1 {
+		font-size: 2.2rem;
+	}
+}
+
+/* 小屏手机适配 */
+@media (max-width: 360px) {
+	.game-container {
+		padding: 10px;
+	}
+	
+	h1 {
+		font-size: 1.7rem;
+	}
+	
+	.stat-value {
+		font-size: 1rem;
+	}
+	
+	.stat-label {
+		font-size: 0.6rem;
+	}
+	
+	.mobile-controls {
+		width: 180px;
+	}
+	
+	.mobile-controls button {
+		height: 55px;
+		font-size: 1.3rem;
+	}
+}
+
+/* 防止双击缩放 */
+* {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
