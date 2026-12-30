@@ -1,0 +1,55 @@
+/* Shared responsive layout */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;margin:0;overflow-x:clip}
+body .nav-header{top:0;left:0;height:auto;z-index:2000}
+.nav-header .navbar{padding:10px clamp(12px,3vw,48px)}
+.nav-header :is(.nav-cou,.nav-container){width:100%;max-width:1500px;min-width:0;padding:0;margin:auto;height:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-header .logo h1{font-size:clamp(18px,2vw,29px);line-height:1.35;margin:0}
+.nav-header .logo span{font-size:14px;margin:0}
+.nav-header .nav-list{display:flex;align-items:center;gap:clamp(12px,1.6vw,32px);margin:0;padding:0}
+.nav-header .nav-list a{display:block;font-size:clamp(15px,1.25vw,19px);margin:0;white-space:nowrap;padding:5px 0}
+body .container:has(.fan-section){min-width:0;width:min(94%,1400px);max-height:none;padding:clamp(14px,3vw,32px)}
+.fan-section>*,.about-content>*,.header>*,.featured-content>*{min-width:0;overflow-wrap:anywhere}
+body .header-title{font-size:clamp(44px,7vw,96px)}
+body .header-subtitle{font-size:clamp(20px,3vw,34px)}
+body .header-describe{font-size:clamp(16px,2vw,24px)}
+body .header-image .cou{height:100%}
+body .footer{font-size:14px;overflow-wrap:anywhere}
+.compact-albums{display:none}
+@media(max-width:1120px){
+body .nav-header{position:relative;flex:none}
+.nav-header :is(.nav-cou,.nav-container){flex-direction:column;text-align:center;gap:6px}
+.nav-header .logo span{display:none}
+.nav-header .nav-list{justify-content:center;flex-wrap:wrap;gap:2px 20px}
+body .wrapper.header{padding:28px 4%;min-height:auto;border-radius:0}
+body .container:has(.fan-section){margin:24px auto}
+body :is(.news-container,.about-developer-container,.container:has(.about-content)){padding:26px 5%;margin:0 auto;width:100%}
+body :is(.news-grid,.skills-grid,.projects-grid){grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+body .about-content{gap:24px}
+body .fan-section{grid-template-columns:1fr}
+body .fan-messages{max-height:none}
+}
+@media(max-width:800px){
+body .wrapper.header,body .about-content,body .featured-content,body .developer-profile{display:flex;flex-direction:column;gap:20px}
+body .header-content{padding:10px 0}
+body .header-image,body .about-image{width:100%;height:clamp(260px,85vw,540px);border-radius:18px}
+body .course-control{padding:15px 12px}
+body .profile-image{width:min(70vw,260px)}
+body .featured-image{width:100%;height:auto;min-height:180px}
+body :is(.section-title,.page-title,.wrapper-title){font-size:29px;line-height:1.4}
+body .footer{position:static}
+}
+@media(max-width:560px){
+.nav-header .nav-list{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.nav-header .nav-list a{font-size:14px;line-height:1.6;padding:6px 0}
+}
+@media(max-width:1120px),(max-height:760px){
+body:has(.compact-albums){overflow:auto;height:auto;display:block}
+body:has(.compact-albums) .nav-header,body:has(.compact-albums) .footer{position:relative}
+body:has(.compact-albums) :is(.gallery-container,.whitespace,.preview-img,.song-list-container,.project-names,.mobile-mask){display:none!important}
+.compact-albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;padding:24px 5%;color:white;align-items:start}
+.compact-albums details{background:#263c4a;padding:16px;border-radius:16px}
+.compact-albums summary{cursor:pointer;font-size:18px}
+.compact-albums img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:12px}
+.compact-albums li{line-height:1.7}
+}
