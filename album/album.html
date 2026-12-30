@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./CSS/css.css">
     <link rel="stylesheet" href="./CSS/animation.css">
     <link rel="stylesheet" href="./CSS/autochange.css">
+    <link rel="stylesheet" href="../responsive.css">
 </head>
 <body>
     <!-- 导航栏 -->
@@ -59,5 +60,20 @@
         <p>© 2026 Young__Yang. All rights reserved.</p>
     </footer>
     <script src="./JS/js.js"></script>
-</body>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const grid=document.createElement('section')
+ grid.className='compact-albums'
+ const lists=document.querySelectorAll('.song-list')
+ document.querySelectorAll('.project-names .name').forEach((name,i)=>{
+ const row=document.createElement('details'),head=document.createElement('summary')
+ const picture=document.querySelectorAll('.gallery-container .project')[i]?.querySelector('img')
+ if(picture){const img=new Image();img.loading='lazy';img.src=picture.src;img.alt='';head.append(img)}
+ head.append(name.textContent.trim());row.append(head)
+ lists[i]?.querySelectorAll('h3,ul').forEach(node=>row.append(node.cloneNode(true)))
+ grid.append(row)
+ })
+ if(grid.children.length)document.querySelector('footer').before(grid)
+})
+</script></body>
 </html>
